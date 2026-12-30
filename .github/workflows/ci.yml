@@ -22,3 +22,11 @@ jobs:
         run: make test
       - name: Build and validate plugin
         run: make plugin
+      - name: Package plugin
+        run: make package
+      - name: Upload plugin archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: shaper-force-plugin
+          path: plugins/Shaper/dist/*.zip
+          if-no-files-found: error
