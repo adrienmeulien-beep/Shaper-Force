@@ -1,0 +1,18 @@
+{
+  "name": "Shaper Force",
+  "manufacturer": "adrienmeulien-beep",
+  "version": "1.0.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "ShFv",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/shaper-force-arm32.so",
+  "file64": "VST/shaper-force-arm64.so",
+  "description": "Drawable five-point MIDI/CC envelope with Loop, 1-Shot and Manual modes for Akai Force.",
+  "author": "adrienmeulien-beep",
+  "url": "https://github.com/adrienmeulien-beep/Shaper-Force",
+  "license": "All rights reserved"
+}
