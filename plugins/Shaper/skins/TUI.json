@@ -147,6 +147,18 @@
           "126",
           "127"
         ]
+      },
+      {
+        "key": "Parameter 13",
+        "value": [
+          "1/1",
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/16",
+          "1/32",
+          "1/64"
+        ]
       }
     ],
     "info": {
@@ -327,9 +339,12 @@
               "componentData": {
                 "version": 1,
                 "name": "timescale",
-                "type": "Slider",
+                "type": "Knob",
                 "data": {
-                  "version": 1,
+                  "version": 5,
+                  "knobType": "GenericLegacy",
+                  "polarity": "UniPolar",
+                  "dragOrientation": "Vertical",
                   "handleName": "Data"
                 }
               },
@@ -338,7 +353,7 @@
                 "map": [
                   {
                     "key": "Data",
-                    "value": "Parameter 12"
+                    "value": "Parameter 13"
                   }
                 ]
               },
@@ -348,7 +363,91 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "840 404 400 107"
+                "bounds": "850 404 90 90"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "timescale name",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Name",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 13"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "960 414 250 30"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "timescale value",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "Regular",
+                      "height": 28.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 13"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "960 450 250 40"
               }
             }
           ]

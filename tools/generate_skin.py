@@ -64,6 +64,17 @@ def fader(name, parameter, box, direction):
     return entry(name, "Slider", data, parameter, box)
 
 
+def knob(name, parameter, box):
+    data = {
+        "version": 5,
+        "knobType": "GenericLegacy",
+        "polarity": "UniPolar",
+        "dragOrientation": "Vertical",
+        "handleName": "Data",
+    }
+    return entry(name, "Knob", data, parameter, box)
+
+
 def envelope():
     data = {
         "version": 1,
@@ -147,7 +158,9 @@ def main():
             slider("mode", 0, bounds(840, 23, 400, 107)),
             slider("cc", 1, bounds(840, 150, 400, 107)),
             slider("manual", 2, bounds(840, 277, 400, 107)),
-            slider("timescale", 12, bounds(840, 404, 400, 107)),
+            knob("timescale", 13, bounds(850, 404, 90, 90)),
+            label("timescale name", 13, "Name", bounds(960, 414, 250, 30, focus="No")),
+            label("timescale value", 13, "Value", bounds(960, 450, 250, 40, focus="No"), size=28, justification="right verticallyCentred"),
         ],
     )
 
@@ -177,6 +190,7 @@ def main():
             "replacementStrings": [
                 {"key": "Parameter 0", "value": ["Loop", "1-Shot", "Manual"]},
                 {"key": "Parameter 1", "value": [str(value) for value in range(128)]},
+                {"key": "Parameter 13", "value": ["1/1", "1/2", "1/4", "1/8", "1/16", "1/32", "1/64"]},
             ],
             "info": {"version": 1, "type": "CompleteDescription"},
             "tabs": [main_tab, faders_tab],
@@ -188,11 +202,11 @@ def main():
         "Screen Mode Q-Links": {
             "version": 4,
             "map": [
-                {"Tab": 1, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({1: 0, 2: 1, 3: 2, 4: 12})},
+                {"Tab": 1, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({1: 0, 2: 1, 3: 2, 4: 13})},
                 {"Tab": 2, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({1: 3, 2: 5, 3: 7, 4: 9, 5: 11, 6: 4, 7: 6, 8: 8, 9: 10})},
             ],
         },
-        "Program Mode Q-Links": qlinks({index: index - 1 for index in range(1, 14)}),
+        "Program Mode Q-Links": qlinks({index: index - 1 for index in range(1, 15)}),
     }
     (OUT / "TUI.json").write_text(json.dumps(tui, indent=2) + "\n", encoding="utf-8")
     (OUT / "Q-Links.json").write_text(json.dumps(qlinks_data, indent=2) + "\n", encoding="utf-8")
