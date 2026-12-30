@@ -22,7 +22,7 @@ public:
     void configure(const Settings& settings)
     {
         settings_ = settings;
-        settings_.timeScale = clamp(settings_.timeScale, 0.01f, 10.0f);
+        settings_.timeScale = clamp(settings_.timeScale, 0.000001f, 1000000.0f);
         for (float& level : settings_.levels) level = clamp(level, 0.0f, 100.0f);
         for (float& duration : settings_.durationsMs) duration = std::max(0.0f, duration);
         if (positionMs_ > totalMs()) positionMs_ = totalMs();

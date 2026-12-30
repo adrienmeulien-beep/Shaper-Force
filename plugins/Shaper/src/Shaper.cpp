@@ -13,10 +13,14 @@
 
 namespace
 {
-float tempoTimeScale(const mpc::Transport& transport)
+float tempoDivisionScale(int division, const mpc::Transport& transport, float baseDurationMs)
 {
-    if (!transport.valid || !transport.tempoValid || transport.bpm <= 0.0) return 1.0f;
-    return static_cast<float>(120.0 / transport.bpm);
+    static const double beats[] = {4.0, 2.0, 1.0, 0.5, 0.25, 0.125, 0.0625};
+    division = std::max(0, std::min(6, division));
+    const double bpm = transport.valid && transport.tempoValid && transport.bpm > 0.0 ? transport.bpm : 120.0;
+    if (baseDurationMs <= 0.0f) return 1.0f;
+    const double durationMs = beats[division] * 60000.0 / bpm;
+    return static_cast<float>(durationMs / baseDurationMs);
 }
 }
 
@@ -38,6 +42,7 @@ public:
         kTime4 = 10,
         kPoint5 = 11,
         kTimeScale = 12,
+        kTempoDivision = 13,
         kNumParams
     };
 
@@ -49,10 +54,7 @@ public:
           instance_(nextInstance_.fetch_add(1))
     {
         addParam(mpc::choiceParam("mode", "Mode", {"Loop", "1-Shot", "Manual"}, 0));
-        std::vector<std::string> controllers;
-        for (int controller = 0; controller < 128; ++controller)
-            controllers.push_back(std::to_string(controller));
-        addParam(mpc::choiceParam("cc", "CC", controllers, 1));
+        addParam(mpc::intParam("cc", "CC", 0, 127, 1));
         addParam(mpc::floatParam("manual", "Manual", 0.0f, 100.0f, 0.0f, "%", 0));
         addParam(mpc::intParam("point1", "Point 1", 0, 100, 0, "%"));
         addParam(mpc::intParam("time1", "Delay", 0, 10000, 0, "ms"));
@@ -63,8 +65,9 @@ public:
         addParam(mpc::intParam("point4", "Point 4", 0, 100, 50, "%"));
         addParam(mpc::intParam("time4", "Release", 0, 10000, 300, "ms"));
         addParam(mpc::intParam("point5", "Point 5", 0, 100, 0, "%"));
-        addParam(mpc::floatParam("timescale", "Time Scale", 0.01f, 10.0f, 1.0f, "x", 2));
-        addProgram("Init", {0, 1, 0, 0, 0, 100, 100, 50, 200, 50, 300, 0, 1});
+        addParam(mpc::floatParam("timescale", "Fine Scale", 0.01f, 10.0f, 1.0f, "x", 2));
+        addParam(mpc::choiceParam("tempo", "Time Scale", {"1/1", "1/2", "1/4", "1/8", "1/16", "1/32", "1/64"}, 2));
+        addProgram("Init", {0, 1, 0, 0, 0, 100, 100, 50, 200, 50, 300, 0, 1, 2});
     }
 
     ~Shaper() override { alsa_.close(); }
@@ -99,7 +102,9 @@ public:
         Envelope::Settings settings;
         settings.levels = {get(kPoint1), get(kPoint2), get(kPoint3), get(kPoint4), get(kPoint5)};
         settings.durationsMs = {get(kTime1), get(kTime2), get(kTime3), get(kTime4)};
-        settings.timeScale = get(kTimeScale) * tempoTimeScale(ctx.transport);
+        float baseDurationMs = 0.0f;
+        for (float duration : settings.durationsMs) baseDurationMs += duration;
+        settings.timeScale = get(kTimeScale) * tempoDivisionScale(getInt(kTempoDivision), ctx.transport, baseDurationMs);
         envelope_.configure(settings);
 
         const int mode = getInt(kMode);
