@@ -15,7 +15,7 @@
           "Q-Link 1": 0,
           "Q-Link 2": 1,
           "Q-Link 3": 2,
-          "Q-Link 4": 13,
+          "Q-Link 4": 12,
           "Q-Link 5": -1,
           "Q-Link 6": -1,
           "Q-Link 7": -1,
@@ -69,7 +69,7 @@
     "Q-Link 11": 10,
     "Q-Link 12": 11,
     "Q-Link 13": 12,
-    "Q-Link 14": 13,
+    "Q-Link 14": -1,
     "Q-Link 15": -1,
     "Q-Link 16": -1
   }

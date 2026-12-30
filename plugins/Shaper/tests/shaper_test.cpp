@@ -128,7 +128,6 @@ static int oneShotCCAtBpm(double bpm)
     Shaper plugin(&sink);
     plugin.prepare(1000.0, 128);
     plugin.set(Shaper::kMode, 1);
-    plugin.set(Shaper::kTempoDivision, 2);
     setShape(plugin, {0.0f, 100.0f, 0.0f, 100.0f, 0.0f}, {100.0f, 100.0f, 100.0f, 100.0f});
 
     float left[100] = {};
@@ -143,24 +142,8 @@ static int oneShotCCAtBpm(double bpm)
 
 static void testTempoSync()
 {
-    mpc::Transport transport;
-    transport.valid = true;
-    transport.tempoValid = true;
-    transport.bpm = 120.0;
-    assert(std::fabs(tempoDivisionScale(2, transport, 400.0f) - 1.25f) < 0.001f);
-    assert(std::fabs(tempoDivisionScale(0, transport, 400.0f) - 5.0f) < 0.001f);
-    transport.bpm = 60.0;
-    assert(std::fabs(tempoDivisionScale(2, transport, 400.0f) - 2.5f) < 0.001f);
-    assert(oneShotCCAtBpm(120.0) == 102);
-    assert(oneShotCCAtBpm(60.0) == 51);
-
-    transport.bpm = 120.0;
-    Envelope envelope;
-    Envelope::Settings settings;
-    settings.durationsMs = {1.0f, 1.0f, 1.0f, 1.0f};
-    settings.timeScale = tempoDivisionScale(0, transport, 4.0f);
-    envelope.configure(settings);
-    assert(std::fabs(envelope.totalMs() - 2000.0f) < 0.01f);
+    assert(oneShotCCAtBpm(120.0) == 127);
+    assert(oneShotCCAtBpm(60.0) == 64);
 }
 
 static void testEnvelopeParameterKinds()
@@ -172,8 +155,6 @@ static void testEnvelopeParameterKinds()
         Shaper::kTime3, Shaper::kPoint4, Shaper::kTime4, Shaper::kPoint5
     };
     for (int index : indices) assert(plugin.param(index).kind == mpc::Param::Kind::Int);
-    assert(plugin.param(Shaper::kCC).kind == mpc::Param::Kind::Int);
-    assert(plugin.param(Shaper::kTempoDivision).kind == mpc::Param::Kind::Choice);
 }
 
 int main()

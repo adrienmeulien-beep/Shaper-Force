@@ -6,10 +6,10 @@ VST2 MIDI/CC instrument for Akai Force, built with the MPC Plugin SDK and ALSA o
 
 - Five editable envelope levels and four segment times using the Force `Pitch` envelope widget.
 - Large touch faders with names and values for all five levels and four segment times.
-- Three mode buttons: Loop, 1-Shot and Manual.
-- Numeric MIDI CC entry from 0 to 127 through a dialog.
+- Loop, 1-Shot and Manual modes.
+- MIDI CC selection from 0 to 127.
 - Manual scrubbing from 0 to 100% of the envelope.
-- Time Scale knob with note divisions from 1/1 to 1/64, synchronized with the project tempo.
+- Tempo-synced envelope timing, with a fine Time Scale control.
 - ALSA sequencer output; the plugin produces no audio.
 
 ## Build
@@ -35,9 +35,7 @@ The ALSA port is a MIDI source inside MPC. Route it through a MIDI track to reac
 ## Modes
 
 - **Loop**: runs while the host transport is playing and wraps at the total envelope duration.
-- **Time Scale** sets the total envelope duration to the selected note value: **1/1** = whole note, **1/2** = half note, **1/4** = quarter note, and so on. The four segments keep their proportions, and the project BPM determines the actual duration in milliseconds.
-- The previous fine time multiplier is retained as **Fine Scale** for compatibility with existing projects.
-- Double-tap the CC fader or press Enter to open the numeric CC dialog.
+- Envelope durations follow the project tempo: their scale is `120 / BPM`, so the same musical shape is preserved when the tempo changes. **Time Scale** remains a fine multiplier on top of that tempo sync.
 - **1-Shot**: a Note On or transport start triggers one pass and holds the final value.
 - **Manual**: the Manual parameter scrubs through the envelope without automatic advancement.
 
