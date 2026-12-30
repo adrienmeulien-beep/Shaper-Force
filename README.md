@@ -9,7 +9,7 @@ VST2 MIDI/CC instrument for Akai Force, built with the MPC Plugin SDK and ALSA o
 - Loop, 1-Shot and Manual modes.
 - MIDI CC selection from 0 to 127.
 - Manual scrubbing from 0 to 100% of the envelope.
-- Time-scale control.
+- Tempo-synced envelope timing, with a fine Time Scale control.
 - ALSA sequencer output; the plugin produces no audio.
 
 ## Build
@@ -35,6 +35,7 @@ The ALSA port is a MIDI source inside MPC. Route it through a MIDI track to reac
 ## Modes
 
 - **Loop**: runs while the host transport is playing and wraps at the total envelope duration.
+- Envelope durations follow the project tempo: their scale is `120 / BPM`, so the same musical shape is preserved when the tempo changes. **Time Scale** remains a fine multiplier on top of that tempo sync.
 - **1-Shot**: a Note On or transport start triggers one pass and holds the final value.
 - **Manual**: the Manual parameter scrubs through the envelope without automatic advancement.
 

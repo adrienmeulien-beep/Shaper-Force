@@ -11,6 +11,15 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+float tempoTimeScale(const mpc::Transport& transport)
+{
+    if (!transport.valid || !transport.tempoValid || transport.bpm <= 0.0) return 1.0f;
+    return static_cast<float>(120.0 / transport.bpm);
+}
+}
+
 class Shaper : public mpc::Plugin
 {
 public:
@@ -90,7 +99,7 @@ public:
         Envelope::Settings settings;
         settings.levels = {get(kPoint1), get(kPoint2), get(kPoint3), get(kPoint4), get(kPoint5)};
         settings.durationsMs = {get(kTime1), get(kTime2), get(kTime3), get(kTime4)};
-        settings.timeScale = get(kTimeScale);
+        settings.timeScale = get(kTimeScale) * tempoTimeScale(ctx.transport);
         envelope_.configure(settings);
 
         const int mode = getInt(kMode);

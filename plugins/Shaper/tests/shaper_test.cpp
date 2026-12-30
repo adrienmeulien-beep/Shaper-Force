@@ -122,11 +122,36 @@ static void testControllerChangeIsSent()
     assert(sink.events.back().first == 7);
 }
 
+static int oneShotCCAtBpm(double bpm)
+{
+    FakeSink sink;
+    Shaper plugin(&sink);
+    plugin.prepare(1000.0, 128);
+    plugin.set(Shaper::kMode, 1);
+    setShape(plugin, {0.0f, 100.0f, 0.0f, 100.0f, 0.0f}, {100.0f, 100.0f, 100.0f, 100.0f});
+
+    float left[100] = {};
+    float right[100] = {};
+    mpc::ProcessContext context = makeContext(left, right, 100, true);
+    context.sampleRate = 1000.0;
+    context.transport.tempoValid = true;
+    context.transport.bpm = bpm;
+    plugin.process(context);
+    return sink.events.empty() ? -1 : sink.events.back().second;
+}
+
+static void testTempoSync()
+{
+    assert(oneShotCCAtBpm(120.0) == 127);
+    assert(oneShotCCAtBpm(60.0) == 64);
+}
+
 int main()
 {
     testEnvelopeModes();
     testManualCCOutput();
     testControllerChangeIsSent();
+    testTempoSync();
     std::cout << "Shaper tests passed\n";
     return 0;
 }
