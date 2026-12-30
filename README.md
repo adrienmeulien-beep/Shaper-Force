@@ -5,6 +5,7 @@ VST2 MIDI/CC instrument for Akai Force, built with the MPC Plugin SDK and ALSA o
 ## Features
 
 - Five editable envelope levels and four segment times using the Force `Pitch` envelope widget.
+- Large touch faders with names and values for all five levels and four segment times.
 - Loop, 1-Shot and Manual modes.
 - MIDI CC selection from 0 to 127.
 - Manual scrubbing from 0 to 100% of the envelope.

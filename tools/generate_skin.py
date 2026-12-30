@@ -30,6 +30,40 @@ def slider(name, parameter, box):
     return entry(name, "Slider", {"version": 1, "handleName": "Data"}, parameter, box)
 
 
+def text_style(size, colour="ffffffff", justification="left verticallyCentred"):
+    return {
+        "version": 1,
+        "font": {"version": 1, "name": "Titillium Web", "style": "Regular", "height": float(size)},
+        "colour": colour,
+        "justification": justification,
+        "case": "Original",
+    }
+
+
+def label(name, parameter, kind, box, size=24, justification="left verticallyCentred"):
+    data = {
+        "version": 1,
+        "textStyle": text_style(size, justification=justification),
+        "type": kind,
+        "handleName": "Data",
+    }
+    return entry(name, "Label", data, parameter, box)
+
+
+def fader(name, parameter, box, direction):
+    data = {
+        "version": 2,
+        "sliderType": "ColourBar",
+        "direction": direction,
+        "backgroundColour": "ff2a2a2a",
+        "outlineColour": "ff6a6a6c",
+        "valueColour": "ffd31145",
+        "isBipolar": False,
+        "handleName": "Data",
+    }
+    return entry(name, "Slider", data, parameter, box)
+
+
 def envelope():
     data = {
         "version": 1,
@@ -103,8 +137,7 @@ def tab(name, index, components):
 
 
 def qlinks(values):
-    result = {f"Q-Link {index}": values.get(index, -1) for index in range(1, 17)}
-    return result
+    return {f"Q-Link {index}": values.get(index, -1) for index in range(1, 17)}
 
 
 def main():
@@ -120,13 +153,25 @@ def main():
             slider("timescale", 12, bounds(840, 404, 400, 107)),
         ],
     )
-    point_parameters = list(range(3, 12))
-    point_components = []
-    for index, parameter in enumerate(point_parameters):
-        column = index % 3
-        row = index // 3
-        point_components.append(slider(f"p{parameter}", parameter, bounds(23 + column * 320, 45 + row * 151, 278, 107)))
-    points_tab = tab("POINTS", 1, point_components)
+
+    fader_components = []
+    for index, parameter in enumerate([3, 5, 7, 9, 11]):
+        x = 40 + index * 240
+        fader_components.extend([
+            label(f"p{parameter} name", parameter, "Name", bounds(x, 20, 200, 30, focus="No")),
+            label(f"p{parameter} value", parameter, "Value", bounds(x, 50, 200, 30, focus="No"), size=26, justification="right verticallyCentred"),
+            fader(f"p{parameter}", parameter, bounds(x + 20, 90, 160, 220), "Vertical"),
+        ])
+
+    for index, parameter in enumerate([4, 6, 8, 10]):
+        y = 330 + index * 70
+        fader_components.extend([
+            label(f"t{parameter} name", parameter, "Name", bounds(40, y, 250, 30, focus="No")),
+            label(f"t{parameter} value", parameter, "Value", bounds(300, y, 200, 30, focus="No"), size=26, justification="right verticallyCentred"),
+            fader(f"t{parameter}", parameter, bounds(40, y + 35, 1160, 48), "Horizontal"),
+        ])
+
+    faders_tab = tab("FADERS", 1, fader_components)
 
     tui = {
         "pageData": {
@@ -137,7 +182,7 @@ def main():
                 {"key": "Parameter 1", "value": [str(value) for value in range(128)]},
             ],
             "info": {"version": 1, "type": "CompleteDescription"},
-            "tabs": [main_tab, points_tab],
+            "tabs": [main_tab, faders_tab],
         }
     }
     qlinks_data = {
@@ -147,7 +192,7 @@ def main():
             "version": 4,
             "map": [
                 {"Tab": 1, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({1: 0, 2: 1, 3: 2, 4: 12})},
-                {"Tab": 2, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({index + 1: parameter for index, parameter in enumerate(point_parameters)})},
+                {"Tab": 2, "SubTab": 1, "Bank Direction": "Column", "Q-Links": qlinks({1: 3, 2: 5, 3: 7, 4: 9, 5: 11, 6: 4, 7: 6, 8: 8, 9: 10})},
             ],
         },
         "Program Mode Q-Links": qlinks({index: index - 1 for index in range(1, 14)}),
