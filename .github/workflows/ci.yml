@@ -1,0 +1,32 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run native tests
+        run: make test
+      - name: Build and validate plugin
+        run: make plugin
+      - name: Package plugin
+        run: make package
+      - name: Upload plugin archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: shaper-force-plugin
+          path: plugins/Shaper/dist/*.zip
+          if-no-files-found: error
