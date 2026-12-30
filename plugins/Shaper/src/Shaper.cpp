@@ -54,15 +54,15 @@ public:
             controllers.push_back(std::to_string(controller));
         addParam(mpc::choiceParam("cc", "CC", controllers, 1));
         addParam(mpc::floatParam("manual", "Manual", 0.0f, 100.0f, 0.0f, "%", 0));
-        addParam(mpc::floatParam("point1", "Point 1", 0.0f, 100.0f, 0.0f, "%", 0));
-        addParam(mpc::floatParam("time1", "Delay", 0.0f, 10000.0f, 0.0f, "ms", 0));
-        addParam(mpc::floatParam("point2", "Point 2", 0.0f, 100.0f, 100.0f, "%", 0));
-        addParam(mpc::floatParam("time2", "Attack", 0.0f, 10000.0f, 100.0f, "ms", 0));
-        addParam(mpc::floatParam("point3", "Point 3", 0.0f, 100.0f, 50.0f, "%", 0));
-        addParam(mpc::floatParam("time3", "Decay", 0.0f, 10000.0f, 200.0f, "ms", 0));
-        addParam(mpc::floatParam("point4", "Point 4", 0.0f, 100.0f, 50.0f, "%", 0));
-        addParam(mpc::floatParam("time4", "Release", 0.0f, 10000.0f, 300.0f, "ms", 0));
-        addParam(mpc::floatParam("point5", "Point 5", 0.0f, 100.0f, 0.0f, "%", 0));
+        addParam(mpc::intParam("point1", "Point 1", 0, 100, 0, "%"));
+        addParam(mpc::intParam("time1", "Delay", 0, 10000, 0, "ms"));
+        addParam(mpc::intParam("point2", "Point 2", 0, 100, 100, "%"));
+        addParam(mpc::intParam("time2", "Attack", 0, 10000, 100, "ms"));
+        addParam(mpc::intParam("point3", "Point 3", 0, 100, 50, "%"));
+        addParam(mpc::intParam("time3", "Decay", 0, 10000, 200, "ms"));
+        addParam(mpc::intParam("point4", "Point 4", 0, 100, 50, "%"));
+        addParam(mpc::intParam("time4", "Release", 0, 10000, 300, "ms"));
+        addParam(mpc::intParam("point5", "Point 5", 0, 100, 0, "%"));
         addParam(mpc::floatParam("timescale", "Time Scale", 0.01f, 10.0f, 1.0f, "x", 2));
         addProgram("Init", {0, 1, 0, 0, 0, 100, 100, 50, 200, 50, 300, 0, 1});
     }

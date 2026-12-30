@@ -146,12 +146,24 @@ static void testTempoSync()
     assert(oneShotCCAtBpm(60.0) == 64);
 }
 
+static void testEnvelopeParameterKinds()
+{
+    FakeSink sink;
+    Shaper plugin(&sink);
+    const int indices[] = {
+        Shaper::kPoint1, Shaper::kTime1, Shaper::kPoint2, Shaper::kTime2, Shaper::kPoint3,
+        Shaper::kTime3, Shaper::kPoint4, Shaper::kTime4, Shaper::kPoint5
+    };
+    for (int index : indices) assert(plugin.param(index).kind == mpc::Param::Kind::Int);
+}
+
 int main()
 {
     testEnvelopeModes();
     testManualCCOutput();
     testControllerChangeIsSent();
     testTempoSync();
+    testEnvelopeParameterKinds();
     std::cout << "Shaper tests passed\n";
     return 0;
 }
