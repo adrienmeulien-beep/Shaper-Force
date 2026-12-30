@@ -25,7 +25,7 @@ make plugin
 ## Install on Force
 
 1. On MPC OS 3.10.1 or later, enable **Preferences → Enhancements (Beta) → Enable Enhancements** and **External Plugin Support**.
-2. Copy `plugins/Shaper/build/adrienmeulien-beep - VST - Shaper Force/` into a folder named `VST2 Plugins` on a USB drive or SD card.
+2. Copy `plugins/Shaper/build/adrichou - VST - Shaper Force/` into a folder named `VST2 Plugins` on a USB drive or SD card.
 3. Restart the Force and add **Shaper Force** to a plugin track.
 4. Open **Preferences → MIDI** and enable **Track** for the ALSA port named **Shaper Force**.
 5. Create a MIDI track with **Shaper Force** as its MIDI input and the desired USB or DIN MIDI port as its output.

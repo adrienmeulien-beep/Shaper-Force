@@ -150,7 +150,7 @@ private:
     {
         mpc::PluginInfo info;
         info.name = "Shaper Force";
-        info.vendor = "adrienmeulien-beep";
+        info.vendor = "adrichou";
         info.uniqueId = MPC_FOURCC('S', 'h', 'F', 'v');
         info.version = 1000;
         info.isInstrument = true;
